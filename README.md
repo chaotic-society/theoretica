@@ -1,8 +1,6 @@
 <!-- Home -->
 <!-- ======== -->
 
-<div align="center">
-
 # Theoretica
 
 **Powerful scientific computing with a simple and elegant interface.**
@@ -10,16 +8,14 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/chaotic-society/theoretica) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/0f4ae5dc6e1140ad855a3d6325d44b35)](https://app.codacy.com/gh/chaotic-society/theoretica/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=chaotic-society/theoretica&amp;utm_campaign=Badge_Grade) [![C++](https://img.shields.io/badge/C%2B%2B-modern-blue.svg)](https://isocpp.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-orange.svg)](https://github.com/chaotic-society/theoretica/fork)
 
-</div>
-
 Written in modern C++, Theoretica is a lightweight library for scientific computing, providing some of the most widely used numerical methods in science, engineering and data analysis, with growing support for **high-performance computing**. Theoretica focuses on **elegance and simplicity**, lowering the learning curve typically associated with numerical software.
 
 If you'd like to join us, to learn or to bring your expertise, make sure to read the [Onboarding Guide](https://github.com/chaotic-society/theoretica/blob/master/txt/ONBOARDING.md) and the [Contributing Guide](https://github.com/chaotic-society/theoretica/blob/master/txt/CONTRIBUTING.md). Your help is valuable!
 
 ## Why Theoretica?
 
-- **Intuitive interface**: Numerical code should mirror mathematical expressions.
-- **Blazingly fast**: Zero-overhead abstractions make sure that resources are used for actual numerics.
+- **Intuitive interface**: Numerical code should mirror mathematical expressions and concepts.
+- **Blazingly fast**: Zero-overhead abstractions make sure that resources are used for actual calculations.
 - **Batteries Included**: Out-of-the-box support for all algorithms, without dependencies.
 - **HPC Support**: Growing support for hardware acceleration, making your simulations even faster.
 - **Embedded Friendly**: Runs anywhere, even with low resources, making it a good choice for constrained systems.
@@ -35,7 +31,7 @@ Theoretica supports some of the most widely used numerical methods across variou
 - **Optimization**: Routines for finding function extrema and roots, in arbitrary dimensions.
 - **Statistics**: Methods for linear regression, histograms, data sampling and error propagation.
 - **Signal Processing**: Built-in Fast Fourier Transform support.
-- **File I/O**: First-class support for storing large-scale data sets using CSV and HDF5 file formats, as well as Data Frames.
+- **File I/O**: Support for storing large-scale data sets using CSV and HDF5 file formats, as well as data frames.
 
 There's also a new experimental [GUI module](https://github.com/chaotic-society/theoretica-gui) being developed, for visualizing results directly in your code.
 
