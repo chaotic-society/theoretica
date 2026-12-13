@@ -72,5 +72,9 @@ int main() {
 		stats::stdev(datasets[2])
 	};
 
-	std::cout << stats::propagerr(f, means, stdevs) << std::endl;
+	io::println(stats::propagerr(f, means, stdevs));
+
+
+	// Propagate using Monte Carlo sampling
+	//io::println(stats::propagerr_mc(g, N, f<real>, gauss1, gauss2, gauss3));
 }

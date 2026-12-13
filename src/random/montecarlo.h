@@ -268,7 +268,6 @@ namespace random {
 	/// @param N The number of points to generate
 	template <
 		typename RealFunction,
-		typename PdfFunction,
 		typename Distribution,
 		typename PRNG
 	>

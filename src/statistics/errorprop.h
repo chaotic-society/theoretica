@@ -160,6 +160,7 @@ namespace stats {
 		/// over the result of the function.
 		/// 
 		///
+		/// @param g An already initialized pseudorandom number generator
 		/// @param N The number of sampled values to use
 		/// @param f The function to propagate error on
 		/// @param samplers A list of samplers for the input variables
