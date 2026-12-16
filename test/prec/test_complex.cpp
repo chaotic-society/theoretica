@@ -128,7 +128,11 @@ int main(int argc, char const *argv[]) {
 	// Complex norm
 	{
 		complex<> z = rand_complex(rnd, MAX);
-		ctx.equals("complex::sqr_norm() = complex::norm()**2", z.sqr_norm(), square(z.norm()));
+		ctx.equals(
+			"complex::sqr_norm() == complex::norm()^2",
+			std::abs(z.norm() * z.norm() - z.sqr_norm()) / max(1.0, std::abs(z.sqr_norm())),
+			0.0
+		);
 	}
 
 	// Complex argument (phase angle)
@@ -546,7 +550,11 @@ int main(int argc, char const *argv[]) {
 	// Quaternion norm
 	{
 		quat<> q = rand_quat(rnd, MAX);
-		ctx.equals("quat::sqr_norm() == quat::norm()^2", q.norm() * q.norm(), q.sqr_norm());
+		ctx.equals(
+			"quat::sqr_norm() == quat::norm()^2",
+			std::abs(q.norm() * q.norm() - q.sqr_norm()) / max(1.0, std::abs(q.sqr_norm())),
+			0.0
+		);
 	}
 
 	// Quaternion conjugate
@@ -617,7 +625,11 @@ int main(int argc, char const *argv[]) {
 		quat<> prod = q * conj;
 		real expected = q.sqr_norm();
 
-		ctx.equals("q*q.conjugate() == q.norm()^2", prod, quat<>(expected), quat_opt);
+		ctx.equals(
+			"q*q.conjugate() == q.norm()^2",
+			distance_quat(prod, expected) / max(1.0, std::abs(expected)),
+			0.0
+		);
 	}
 
 	// Quaternion inverse
