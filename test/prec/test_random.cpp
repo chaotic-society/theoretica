@@ -110,4 +110,39 @@ int main(int argc, char const *argv[]) {
         );
     }
 
+
+    // stoch_result.h
+	{
+		stoch_result<real> scalar_result {1, 0.1, 4};
+		ctx.equals("stoch_result (real)", (real) scalar_result, 1.0);
+		ctx.equals("stoch_result (value)", scalar_result.value, 1.0);
+		ctx.equals("stoch_result (stdev)", scalar_result.stdev, 0.1);
+		ctx.equals("stoch_result (size)", scalar_result.size, 4);
+		ctx.equals(
+			"stoch_result.to_string()",
+			scalar_result.to_string() == "1 ± 0.1 (n = 4)", true
+		);
+
+		stoch_result<vec<real>> vector_result {{1, 2}, {0.1, 0.2}, 4};
+		ctx.equals(
+			"stoch_result (vec)",
+			static_cast<vec<real>>(vector_result).size(), 2.0
+		);
+
+		ctx.equals(
+			"stoch_result (vec value)",
+			(vector_result.value - vec<real>({1, 2})).norm(), 0.0
+		);
+
+		ctx.equals(
+			"stoch_result (vec stdev)",
+			(vector_result.stdev - vec<real>({0.1, 0.2})).norm(), 0.0
+		);
+
+		ctx.equals("stoch_result (vec size)", vector_result.size, size_t(4));
+		ctx.equals(
+			"stoch_result.to_string() (vec)",
+			vector_result.to_string() == "(1 ± 0.1, 2 ± 0.2)  (n = 4)", true
+		);
+	}
 }
