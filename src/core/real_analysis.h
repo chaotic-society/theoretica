@@ -454,8 +454,13 @@ namespace theoretica {
 
 		// Compute the biggest power of 2 so that x <= 2^i
 		unsigned int exponent = 0;
-		while(x > (uint64_t(1) << exponent))
+		while(x > (uint64_t(1) << exponent)) {
+			
+			if (exponent == 63)
+				return exponent + log2(x / (uint64_t(1) << exponent));
+
 			exponent++;
+		}
 
 		// If the exponent is bigger than 64, truncate the fractional part.
 		// On some architectures, the fractional computation may stall otherwise.
