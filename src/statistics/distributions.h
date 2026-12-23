@@ -292,7 +292,7 @@ namespace stats {
 	/// with methods to evaluate the distribution and
 	/// sample from it. This class can be used to represent
 	/// a Gaussian distribution and fulfills the Distribution concept,
-	/// providing a pdf() and a sample() method.
+	/// providing a pdf() and a random() method.
 	class Gaussian {
 	private:
 		real mu {0.0};
@@ -324,7 +324,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @return The sampled value, following the Gaussian distribution.
 		template<typename PRNG>
-		real sample(PRNG& g) const {
+		real random(PRNG& g) const {
 			return random::gaussian(g, mu, sigma);
 		}
 
@@ -333,7 +333,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @param v The vector to fill with sampled values.
 		template<typename PRNG, typename Vector>
-		Vector& sample(PRNG& g, Vector& v) const {
+		Vector& random(PRNG& g, Vector& v) const {
 			
 			for (auto& x : v)
 				x = random::gaussian(g, mu, sigma);
@@ -348,7 +348,7 @@ namespace stats {
 	/// with methods to evaluate the distribution and
 	/// sample from it. This class can be used to represent
 	/// a uniform distribution and fulfills the Distribution concept,
-	/// providing a pdf() and a sample() method.
+	/// providing a pdf() and a random() method.
 	class Uniform {
 	private:
 		real a {0.0};
@@ -381,7 +381,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @return The sampled value, following the uniform distribution.
 		template<typename PRNG>
-		real sample(PRNG& g) const {
+		real random(PRNG& g) const {
 			return random::uniform(g, a, b);
 		}
 
@@ -390,7 +390,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @param v The vector to fill with sampled values.
 		template<typename PRNG, typename Vector>
-		Vector& sample(PRNG& g, Vector& v) const {
+		Vector& random(PRNG& g, Vector& v) const {
 			
 			for (auto& x : v)
 				x = random::uniform(g, a, b);
@@ -405,7 +405,7 @@ namespace stats {
 	/// with methods to evaluate the distribution and
 	/// sample from it. This class can be used to represent
 	/// a uniform distribution and fulfills the Distribution concept,
-	/// providing a pdf() and a sample() method.
+	/// providing a pdf() and a random() method.
 	class Exponential {
 	private:
 		real lambda {1.0};
@@ -436,7 +436,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @return The sampled value, following the exponential distribution.
 		template<typename PRNG>
-		real sample(PRNG& g) const {
+		real random(PRNG& g) const {
 			return random::exponential(g, lambda);
 		}
 
@@ -445,7 +445,7 @@ namespace stats {
 		/// @param g An already initialized pseudorandom number generator (e.g. XoshiroPrng).
 		/// @param v The vector to fill with sampled values.
 		template<typename PRNG, typename Vector>
-		Vector& sample(PRNG& g, Vector& v) const {
+		Vector& random(PRNG& g, Vector& v) const {
 			for (auto& x : v)
 				x = random::exponential(g, lambda);
 			return v;

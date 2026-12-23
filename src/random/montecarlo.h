@@ -277,7 +277,7 @@ namespace random {
 
 		stats::RunningMoments2<real> stats;
 		for (unsigned int i = 0; i < N; ++i) {
-			const auto v = g.sample(prng);
+			const auto v = g.random(prng);
 			stats.insert(f(v) / g.pdf(v));
 		}		
 
@@ -312,7 +312,7 @@ namespace random {
 		sample.resize(N);
 
 		for (unsigned int i = 0; i < sample.size(); ++i)
-			sample[i] = f(pdfs.sample(g)...);
+			sample[i] = f(pdfs.random(g)...);
 
 		return sample;
 	}
@@ -327,8 +327,7 @@ namespace random {
 	/// @param f The function to sample, taking as arguments the random variables,
 	/// in the same order as the samplers.
 	/// @param pdfs A variadic template list of probability distributions as
-	/// objects that provide a sample(g) method for the given PRNG,
-	/// such as stats::Gaussian.
+	/// objects that provide a random(PRNG&) method for the given PRNG, such as stats::Gaussian.
 	/// @return A reference to the overwritten vector.
 	template <
 		typename PRNG,
@@ -339,7 +338,7 @@ namespace random {
 	inline Vector& sample_function(PRNG& g, Vector& v, Function f, Distributions... pdfs) {
 
 		for (unsigned int i = 0; i < v.size(); ++i)
-			v[i] = f(pdfs.sample(g)...);
+			v[i] = f(pdfs.random(g)...);
 
 		return v;
 	}

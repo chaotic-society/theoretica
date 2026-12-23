@@ -175,8 +175,8 @@ namespace stats {
 		
 			RunningMoments2<real> mom2;
 
-			for (int i = 0; i < N; i++)
-				mom2.insert(f(pdfs.sample(g)...));
+			for (size_t i = 0; i < N; i++)
+				mom2.insert(f(pdfs.random(g)...));
 
 			return sqrt(mom2.variance());
 		}

@@ -4,7 +4,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include "chebyshev.h"
 #include <ctime>
 
 using namespace chebyshev;
@@ -48,47 +47,42 @@ void test_prng(const std::string& name, prec::prec_context& ctx, PRNG& g, size_t
 
 
 int main(int argc, char const *argv[]) {
-	
+
 	auto ctx = prec::make_context("random", argc, argv);
 	ctx.settings.outputFiles = { "test/prec/prec_random.csv" };
-    const uint64_t seed = time(nullptr);
+	const uint64_t seed = time(nullptr);
 	SplitmixPrng g (seed);
 
-	
+
 	// random.h
-    {
-        ctx.equals("BasePrng::min/max", BasePrng<uint64_t>::min() <= BasePrng<uint64_t>::max(), true);
+	{
+		ctx.equals("BasePrng::min/max", BasePrng<uint64_t>::min() <= BasePrng<uint64_t>::max(), true);
 
-        SplitmixPrng splitmix (seed);
-        test_prng("SplitmixPrng", ctx, splitmix);
+		SplitmixPrng splitmix (seed);
+		test_prng("SplitmixPrng", ctx, splitmix);
 
-        XoshiroPrng xoshiro (seed);
-        test_prng("XoshiroPrng", ctx, xoshiro);
-        xoshiro.jump();
-        test_prng("XoshiroPrng (jump)", ctx, xoshiro);
+		XoshiroPrng xoshiro (seed);
+		test_prng("XoshiroPrng", ctx, xoshiro);
+		xoshiro.jump();
+		test_prng("XoshiroPrng (jump)", ctx, xoshiro);
 
-        XoshiroPrng xoshiro_state(std::array<uint64_t, 4>{1, 2, 3, 4});
-        test_prng("XoshiroPrng (state)", ctx, xoshiro_state);
+		XoshiroPrng xoshiro_state(std::array<uint64_t, 4>{1, 2, 3, 4});
+		test_prng("XoshiroPrng (state)", ctx, xoshiro_state);
 
-        WyrandPrng wyrand (seed);
-        test_prng("WyrandPrng", ctx, wyrand);
+		WyrandPrng wyrand (seed);
+		test_prng("WyrandPrng", ctx, wyrand);
 
 
-        std::vector<int> shuffled = {1, 2, 3, 4};
-        const std::vector<int> original = shuffled;
-        shuffle(shuffled, g, 1'000);
-        std::sort(shuffled.begin(), shuffled.end());
-        ctx.equals("shuffle", shuffled == original, true);
+		std::vector<int> shuffled = {1, 2, 3, 4};
+		const std::vector<int> original = shuffled;
+		shuffle(shuffled, g, 1'000);
+		std::sort(shuffled.begin(), shuffled.end());
+		ctx.equals("shuffle", shuffled == original, true);
 
-        std::vector<int> trivial = {1, 1, 1, 1, 1};
-        ctx.equals("shuffle (trivial)", shuffle(trivial, g, 1'000) == trivial, true);
-    }
-	
+		std::vector<int> trivial = {1, 1, 1, 1, 1};
+		ctx.equals("shuffle (trivial)", shuffle(trivial, g, 1'000) == trivial, true);
+	}
 
-    // quasirandom.h
-    {
-        ctx.equals("weyl(0)", weyl(0), 0.0);
-        ctx.equals("weyl(1)", weyl(1), INVPHI);
 
         WeylSequencer sequence(2, 0.5);
 
@@ -109,6 +103,32 @@ int main(int argc, char const *argv[]) {
             (next - vec<real>({0.7, 0.15})).norm(), 0.0, 1E-14
         );
     }
+	
+
+	// quasirandom.h
+	{
+		ctx.equals("weyl(0)", weyl(0), 0.0);
+		ctx.equals("weyl(1)", weyl(1), INVPHI);
+
+		WeylSequencer sequence (2, 0.5);
+
+		const vec<real> shifts = {0.1, 0.2};
+		auto prev_alpha = sequence.alphas;
+		sequence.shift(shifts);
+		ctx.equals("WeylSequencer (shift)", (sequence.alphas - prev_alpha - shifts).norm(), 0.0, 1E-14);
+		
+		const vec<real> point = sequence();
+		ctx.equals(
+			"WeylSequencer (first)",
+			(point - vec<real>({0.1, 0.7})).norm(), 0.0, 1E-14
+		);
+
+		const vec<real> next = sequence();
+		ctx.equals(
+			"WeylSequencer (next)",
+			(next - vec<real>({0.7, 0.15})).norm(), 0.0, 1E-14
+		);
+	}
 
 
     // stoch_result.h

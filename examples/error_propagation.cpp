@@ -45,18 +45,26 @@ int main() {
 
 
 	// Simulate a toy experiment with Gaussian deviations
-	gauss1.sample(g, datasets[0]);
-	gauss2.sample(g, datasets[1]);
-	gauss3.sample(g, datasets[2]);
+	gauss1.random(g, datasets[0]);
+	gauss2.random(g, datasets[1]);
+	gauss3.random(g, datasets[2]);
 
 
 	// Compute the covariance matrix
+	io::println("Covariance Matrix:");
 	io::println(stats::covar_mat(datasets));
 
 
+	// Neatly organize the results in a table, for comparison
+	data_table table = data_table(
+        0, {"Covar. Mat.", "Stdev Only", "Monte Carlo"}
+    );
+
+
 	// Propagate using the covariance matrix
-	io::println("Error:\n");
-	io::println(stats::propagerr(f, datasets));
+	table["Covar. Mat."].append(
+		stats::propagerr(f, datasets)
+	);
 
 
 	// Propagate using only the standard deviation (no covariance terms)
@@ -72,9 +80,21 @@ int main() {
 		stats::stdev(datasets[2])
 	};
 
-	io::println(stats::propagerr(f, means, stdevs));
+	table["Stdev Only"].append(
+		stats::propagerr(f, means, stdevs)
+	);
 
-
+	
 	// Propagate using Monte Carlo sampling
-	//io::println(stats::propagerr_mc(g, N, f<real>, gauss1, gauss2, gauss3));
+	table["Monte Carlo"].append(
+		stats::propagerr_mc(
+			g, N,
+			[](real x, real y, real z) {
+				return f<real>(vec<real>{x, y, z});
+			},
+			gauss1, gauss2, gauss3
+		)
+	);
+
+	io::println(table);
 }
