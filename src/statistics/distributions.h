@@ -354,7 +354,6 @@ namespace stats {
 		real a {0.0};
 		real b {1.0};
 
-
 	public:
 
 		/// Construct the standard uniform distribution

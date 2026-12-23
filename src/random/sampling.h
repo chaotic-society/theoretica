@@ -283,7 +283,9 @@ namespace random {
 	inline real laplace(PRNG& g, real mu, real b) {
 
 		const real u = random::uniform(g, 0, 0.5);
-		return mu - b * rand_cointoss(g) * ln(1 - 2 * abs(u));
+		const real sign = (g() % 2) ? -1 : 1;
+
+		return mu - b * sign * ln(1 - 2 * abs(u));
 	}
 
 
@@ -323,7 +325,7 @@ namespace random {
 		for(unsigned int i = 0; i < depth; i++) {
 			
 			// Computes the next step
-			next = current + proposal.sample(rnd);
+			next = current + proposal.random(rnd);
 
 			// Checks acceptance rate
 			if(random::uniform(rnd, 0, 1) * pdf(current) <= pdf(next))
