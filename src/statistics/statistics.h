@@ -509,7 +509,7 @@ namespace theoretica {
 				if(new_x < 0) {
 
 					if(new_x < -3)
-						return 1 - integral_inf_riemann([=](real x) {
+						return 1 - integral_inf([=](real x) {
 							return exp(-x * x / 2) / SQRTPI / SQRT2;
 						}, -new_x, 1E-16, 25);
 
@@ -519,7 +519,7 @@ namespace theoretica {
 				} else {
 
 					if(new_x > 3)
-						return integral_inf_riemann([=](real x) {
+						return integral_inf([=](real x) {
 							return exp(-x * x / 2) / SQRTPI / SQRT2;
 						}, new_x, 1E-16, 25);
 
@@ -540,7 +540,7 @@ namespace theoretica {
 					return pow(sqrt(x + chi_sqr / 2), ndf - 2) * exp(-x);
 				}, 0, 1, 1E-12);
 
-				res += integral_inf_riemann([=](real x) {
+				res += integral_inf([=](real x) {
 					return exp((ndf - 2) / 2.0 * ln(x + chi_sqr / 2) - x);
 				}, 1, ndf / 2, 1E-12, 25);
 

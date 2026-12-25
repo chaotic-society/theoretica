@@ -482,40 +482,109 @@ namespace theoretica {
 	}
 
 
-	/// Integrate a function from a point up to infinity
-	/// by integrating it by steps, stopping execution when
-	/// the variation of the integral is small enough or
-	/// the number of steps reaches a maximum value.
-	inline real integral_inf_riemann(
-		real_function f, real a, real step_sz = 1,
-		real tol = CALCULUS_INTEGRAL_TOL, unsigned int max_iter = 100) {
+	/// Approximate the definite integral of a real function
+	/// by using an adaptive method built on Gauss-Kronrod quadrature.
+	///
+	/// On each sub-interval, the integral is approximated using a Gauss-Kronrod
+	/// rule with 7 and 15 points, using the latter to estimate error.
+	/// If the error is larger than the absolute and relative tolerances,
+	/// the interval is divided in half and the process is repeated recursively.
+	///
+	/// @param f The function to integrate
+	/// @param a The lower extreme of integration
+	/// @param b The upper extreme of integration
+	/// @param abs_tol Absolute tolerance
+	/// @param rel_tol Relative tolerance
+	/// @param max_recur Maximum number of interval bisections (defaults to 16,
+	/// corresponding to a minimum sub-interval length \f$|b - a| * 2^{-16}\f$).
+	/// @return The approximate integral as an iter_result object,
+	/// containing the estimated value, the total number of function evaluations
+	/// (as the iterations field) and an estimated total error.
+	template<typename RealFunction>
+	inline iter_result<real> integral_adaptive(
+		RealFunction f, real a, real b,
+		real abs_tol = CALCULUS_INTEGRAL_TOL,
+		real rel_tol = CALCULUS_INTEGRAL_TOL,
+		unsigned int max_recur = 16) {
 
-		// Current lower extreme of the interval
-		real x_n = a + step_sz;
+		if (max_recur == 0)
+			return iter_result<real>(ConvergenceStatus::MaxIterations, 0);
 
-		// Total integral sum
-		real sum = integral_romberg(f, a, x_n, tol);
+		// Compute integral over the current domain
+		real I_15 = 0.0, I_7 = 0.0;
+		size_t j = 0;
+
+		const real mid = (a + b) / 2.0;
+		const real x_mul = (b - a) / 2.0;
+		const real w_mul = (b - a) / 2.0;
+
+		for (size_t i = 0; i < 15; i++) {
+
+			const real f_eval = f(mid + x_mul * tables::gausskronrod_roots_15[i]);
+
+			I_15 += f_eval * tables::gausskronrod_kweights_15[i] * w_mul;
+
+			if (i % 2 == 1) {
+				I_7 += f_eval * tables::gausskronrod_gweights_7[j] * w_mul;
+				j++;
+			}
+		}
+
+		// Estimate error and choose whether to bisect the interval
+		const real err = th::abs(I_15 - I_7);
 		
-		// Variation between steps
-		real delta = inf();
+		if (err < abs_tol || err < rel_tol * th::abs(I_15)) {
 
-		// Number of steps performed
-		unsigned int i = 0;
+			return iter_result<real>(I_15, 15, err);
 
-		while(abs(delta) > tol && i <= max_iter) {
+		} else {
 
-			delta = integral_romberg(f, x_n, x_n + step_sz, tol);
-			sum += delta;
-			x_n += step_sz;
-			i++;
+			const auto I_left  = integral_adaptive(f, a, mid, abs_tol, rel_tol, max_recur - 1);
+			const auto I_right = integral_adaptive(f, mid, b, abs_tol, rel_tol, max_recur - 1);
+
+			// Propagate error codes
+			ConvergenceStatus status = ConvergenceStatus::Success;
+			if (I_left.status != ConvergenceStatus::Success)
+				status = I_left.status;
+
+			if (I_right.status != ConvergenceStatus::Success)
+				status = I_right.status;
+
+			// Combine results
+			return iter_result<real>(
+				I_left.value + I_right.value,
+				status,
+				// The iteration count is the total number of function evaluations
+				15 + I_left.iterations + I_right.iterations,
+				I_left.residual + I_right.residual
+			);
 		}
+	}
 
-		if(i >= max_iter) {
-			TH_MATH_ERROR("integral_inf_riemann", i, MathError::NoConvergence);
-			return nan();
-		}
 
-		return sum;
+	/// Approximate the definite integral of a real function over
+	/// an infinite domain [a, +inf) using a map to a finite domain
+	/// and adaptive quadrature.
+	///
+	/// @param f The function to integrate
+	/// @param a The lower extreme of integration
+	/// @param abs_tol The absolute tolerance for the integration
+	/// @param rel_tol The relative tolerance for the integration
+	/// @param max_iter The maximum number of iterations
+	/// @return The approximate integral of f over [a, +inf)
+	inline real integral_inf(
+		real_function f, real a,
+		real abs_tol = CALCULUS_INTEGRAL_TOL,
+		real rel_tol = CALCULUS_INTEGRAL_TOL,
+		unsigned int max_recur = 32) {
+		
+		return integral_adaptive(
+			[&f, a](real x) {
+				const real d = 1 - x;
+				return f(a + x / d) / (d * d);
+			},
+			0.0, 1.0, abs_tol, rel_tol, max_recur
+		);
 	}
 
 
@@ -528,7 +597,7 @@ namespace theoretica {
 	/// @return An approximation of the integral of f
 	template<typename RealFunction>
 	inline real integral(RealFunction f, real a, real b) {
-		return integral_romberg(f, a, b);
+		return integral_adaptive(f, a, b);
 	}
 
 
@@ -543,7 +612,7 @@ namespace theoretica {
 	/// @return An approximation of the integral of f
 	template<typename RealFunction>
 	inline real integral(RealFunction f, real a, real b, real tol) {
-		return integral_romberg(f, a, b, tol);
+		return integral_adaptive(f, a, b, tol, tol);
 	}
 
 }

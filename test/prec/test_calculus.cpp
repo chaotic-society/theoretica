@@ -300,6 +300,20 @@ int main(int argc, char const *argv[]) {
 		);
 
 
+		ctx.estimate("integral_adaptive",
+			[](real x) -> real { return integral_adaptive(g, 1, x); },
+			[](real x) { return G(x) - G(1); },
+			integ_opt
+		);
+
+
+		ctx.equals("integral_inf",
+			integral_inf([](real x) {
+				return std::exp(-x);
+			}, 0.0),
+			1.0
+		);
+
 		ctx.equals(
 			"integral_hermite",
 			integral_hermite(GaussI),
