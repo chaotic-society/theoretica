@@ -565,9 +565,11 @@ template&lt;unsigned int N&gt; </td></tr>
 <tr class="memitem:abd783739794f700157cc7f7d6f9d9632" id="r_abd783739794f700157cc7f7d6f9d9632"><td class="memTemplParams" colspan="2">template&lt;typename RealFunction&gt; </td></tr>
 <tr class="memitem:abd783739794f700157cc7f7d6f9d9632 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd783739794f700157cc7f7d6f9d9632">integral_hermite</a> (RealFunction f, unsigned int n=16)</td></tr>
 <tr class="memdesc:abd783739794f700157cc7f7d6f9d9632"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use Gauss-Hermite quadrature of degree 2, 4, 8 or 16, using pre-computed values, to approximate an integral over (-inf, +inf).  <br /></td></tr>
-<tr class="memitem:a5fd61484f6f7bc8b474037d866a4b110" id="r_a5fd61484f6f7bc8b474037d866a4b110"><td class="memItemLeft" align="right" valign="top"><a id="a5fd61484f6f7bc8b474037d866a4b110" name="a5fd61484f6f7bc8b474037d866a4b110"></a>
-<a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a>&#160;</td><td class="memItemRight" valign="bottom"><b>integral_inf_riemann</b> (<a class="el" href="#a9a9be2e821d56bc3630cd23c1b52e237">real_function</a> f, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> a, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> step_sz=1, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> tol=CALCULUS_INTEGRAL_TOL, unsigned int max_iter=100)</td></tr>
-<tr class="memdesc:a5fd61484f6f7bc8b474037d866a4b110"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrate a function from a point up to infinity by integrating it by steps, stopping execution when the variation of the integral is small enough or the number of steps reaches a maximum value. <br /></td></tr>
+<tr class="memitem:a7203288b0d5730f97bb4f68320857a0a" id="r_a7203288b0d5730f97bb4f68320857a0a"><td class="memTemplParams" colspan="2">template&lt;typename RealFunction&gt; </td></tr>
+<tr class="memitem:a7203288b0d5730f97bb4f68320857a0a template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtheoretica_1_1iter__result.html">iter_result</a>&lt; <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7203288b0d5730f97bb4f68320857a0a">integral_adaptive</a> (RealFunction f, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> a, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> b, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> abs_tol=CALCULUS_INTEGRAL_TOL, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> rel_tol=CALCULUS_INTEGRAL_TOL, unsigned int max_recur=16)</td></tr>
+<tr class="memdesc:a7203288b0d5730f97bb4f68320857a0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Approximate the definite integral of a real function by using an adaptive method built on Gauss-Kronrod quadrature.  <br /></td></tr>
+<tr class="memitem:a01bb0b29cba744e70a434e251977691c" id="r_a01bb0b29cba744e70a434e251977691c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01bb0b29cba744e70a434e251977691c">integral_inf</a> (<a class="el" href="#a9a9be2e821d56bc3630cd23c1b52e237">real_function</a> f, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> a, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> abs_tol=CALCULUS_INTEGRAL_TOL, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> rel_tol=CALCULUS_INTEGRAL_TOL, unsigned int max_recur=32)</td></tr>
+<tr class="memdesc:a01bb0b29cba744e70a434e251977691c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Approximate the definite integral of a real function over an infinite domain [a, +inf) using a map to a finite domain and adaptive quadrature.  <br /></td></tr>
 <tr class="memitem:ae095e7eee4b03eddc3b035b2bde14a7e" id="r_ae095e7eee4b03eddc3b035b2bde14a7e"><td class="memTemplParams" colspan="2">template&lt;typename RealFunction&gt; </td></tr>
 <tr class="memitem:ae095e7eee4b03eddc3b035b2bde14a7e template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae095e7eee4b03eddc3b035b2bde14a7e">integral</a> (RealFunction f, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> a, <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> b)</td></tr>
 <tr class="memdesc:ae095e7eee4b03eddc3b035b2bde14a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use the best available algorithm to approximate the definite integral of a real function.  <br /></td></tr>
@@ -3448,6 +3450,72 @@ template&lt;typename RealFunction&gt; </div>
 
 </div>
 </div>
+<a id="a7203288b0d5730f97bb4f68320857a0a" name="a7203288b0d5730f97bb4f68320857a0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7203288b0d5730f97bb4f68320857a0a">&#9670;&#160;</a></span>integral_adaptive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RealFunction&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtheoretica_1_1iter__result.html">iter_result</a>&lt; <a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> &gt; theoretica::integral_adaptive </td>
+          <td>(</td>
+          <td class="paramtype">RealFunction</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>abs_tol</em></span><span class="paramdefsep"> = </span><span class="paramdefval">CALCULUS_INTEGRAL_TOL</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>rel_tol</em></span><span class="paramdefsep"> = </span><span class="paramdefval">CALCULUS_INTEGRAL_TOL</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>max_recur</em></span><span class="paramdefsep"> = </span><span class="paramdefval">16</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Approximate the definite integral of a real function by using an adaptive method built on Gauss-Kronrod quadrature. </p>
+<p>On each sub-interval, the integral is approximated using a Gauss-Kronrod rule with 7 and 15 points, using the latter to estimate error. If the error is larger than the absolute and relative tolerances, the interval is divided in half and the process is repeated recursively.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>The function to integrate </td></tr>
+    <tr><td class="paramname">a</td><td>The lower extreme of integration </td></tr>
+    <tr><td class="paramname">b</td><td>The upper extreme of integration </td></tr>
+    <tr><td class="paramname">abs_tol</td><td>Absolute tolerance </td></tr>
+    <tr><td class="paramname">rel_tol</td><td>Relative tolerance </td></tr>
+    <tr><td class="paramname">max_recur</td><td>Maximum number of interval bisections (defaults to 16, corresponding to a minimum sub-interval length \(|b - a| * 2^{-16}\)). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The approximate integral as an <a class="el" href="structtheoretica_1_1iter__result.html" title="A structure returned by iterative algorithms containing the computed value, convergence information,...">iter_result</a> object, containing the estimated value, the total number of function evaluations (as the iterations field) and an estimated total error. </dd></dl>
+
+</div>
+</div>
 <a id="a301de055cdb4b0a9888d68dc8382b5cf" name="a301de055cdb4b0a9888d68dc8382b5cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a301de055cdb4b0a9888d68dc8382b5cf">&#9670;&#160;</a></span>integral_crude() <span class="overload">[1/2]</span></h2>
 
@@ -4052,6 +4120,63 @@ template&lt;typename RealFunction&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a01bb0b29cba744e70a434e251977691c" name="a01bb0b29cba744e70a434e251977691c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01bb0b29cba744e70a434e251977691c">&#9670;&#160;</a></span>integral_inf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a> theoretica::integral_inf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a9a9be2e821d56bc3630cd23c1b52e237">real_function</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>abs_tol</em></span><span class="paramdefsep"> = </span><span class="paramdefval">CALCULUS_INTEGRAL_TOL</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a3794829911de60fe9b9b98cbd81e165a">real</a></td>          <td class="paramname"><span class="paramname"><em>rel_tol</em></span><span class="paramdefsep"> = </span><span class="paramdefval">CALCULUS_INTEGRAL_TOL</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>max_recur</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Approximate the definite integral of a real function over an infinite domain [a, +inf) using a map to a finite domain and adaptive quadrature. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>The function to integrate </td></tr>
+    <tr><td class="paramname">a</td><td>The lower extreme of integration </td></tr>
+    <tr><td class="paramname">abs_tol</td><td>The absolute tolerance for the integration </td></tr>
+    <tr><td class="paramname">rel_tol</td><td>The relative tolerance for the integration </td></tr>
+    <tr><td class="paramname">max_iter</td><td>The maximum number of iterations </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The approximate integral of f over [a, +inf) </dd></dl>
 
 </div>
 </div>

@@ -66,10 +66,10 @@ var NAVTREEINDEX =
 "classtheoretica_1_1multidual.html#a37f8e6ebe4e422e4e98d4816e351caa8",
 "classtheoretica_1_1quat.html#a7988aba883f65781a8a441df1f03c3f6",
 "dir_80b12a04080342cac66dddc13ab3e1e7.html",
-"namespacetheoretica.html#a40aca2488b0466c4934fd050d3718760",
-"namespacetheoretica.html#adecb01797f9cac464a6dea02d5a73e34",
-"namespacetheoretica_1_1io.html#a16a3ccfe7add49bf6fd8f9db6789b6f1",
-"structtheoretica_1_1iter__result.html#a252dbda0be0677ec2801ccd5e0c97c8b"
+"namespacetheoretica.html#a3eada911c415cfd36e3dc69b1c129107",
+"namespacetheoretica.html#ade879cc0fc1ef36ce543f232054f08ca",
+"namespacetheoretica_1_1io.html#a12f1fa0d3ea9a39270a017cab5edba90",
+"structtheoretica_1_1iter__result.html#a1e2c94b87abec91b3bd62311f9b22625"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

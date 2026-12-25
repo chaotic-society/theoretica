@@ -356,9 +356,9 @@ $(function(){initNavTree('gauss_8h_source.html','',''); });
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        };</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keyword">static</span> <a class="code hl_typedef" href="namespacetheoretica.html#a3794829911de60fe9b9b98cbd81e165a">real</a> hermite_weights_16[16] = {</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            2.65480747401118205e-010,</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            2.32098084486521081e-007,</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            2.71186009253788177e-005,</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            2.65480747401118205e-10,</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            2.32098084486521081e-07,</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            2.71186009253788177e-05,</div>
 <div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            0.000932284008624180443,</div>
 <div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            0.0128803115355099723,</div>
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            0.0838100413989858226,</div>
@@ -369,16 +369,66 @@ $(function(){initNavTree('gauss_8h_source.html','',''); });
 <div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>            0.0838100413989858228,</div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            0.0128803115355099723,</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            0.000932284008624180486,</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            2.71186009253788177e-005,</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            2.32098084486521081e-007,</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            2.65480747401118205e-010</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            2.71186009253788177e-05,</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            2.32098084486521081e-07,</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            2.65480747401118205e-10</div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        };</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    }</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>}</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="comment">// Gauss-Kronrod roots and weights</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="comment">// (weights for Gauss and Kronrod points are separate)</span></div>
 <div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        <span class="keyword">static</span> <a class="code hl_typedef" href="namespacetheoretica.html#a3794829911de60fe9b9b98cbd81e165a">real</a> gausskronrod_roots_15[15] = {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            -0.99145537112081261,</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            -0.94910791234275849,</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            -0.8648644233597691,</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            -0.74153118559939446,</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            -0.58608723546769115,</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            -0.40584515137739718,</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            -0.20778495500789848,</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            0,</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            0.20778495500789848,</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>            0.40584515137739718,</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>            0.58608723546769115,</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>            0.74153118559939446,</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>            0.8648644233597691,</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>            0.94910791234275849,</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>            0.99145537112081261</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        };</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keyword">static</span> <a class="code hl_typedef" href="namespacetheoretica.html#a3794829911de60fe9b9b98cbd81e165a">real</a> gausskronrod_kweights_15[15] = {</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            0.022935322010529224,</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            0.063092092629978558,</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            0.10479001032225019,</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            0.14065325971552592,</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            0.16900472663926791,</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            0.19035057806478542,</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            0.20443294007529889,</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>            0.20948214108472782,</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>            0.20443294007529889,</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>            0.19035057806478542,</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>            0.16900472663926791,</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>            0.14065325971552592,</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>            0.10479001032225019,</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>            0.063092092629978558,</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>            0.022935322010529224</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        };</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <span class="keyword">static</span> <a class="code hl_typedef" href="namespacetheoretica.html#a3794829911de60fe9b9b98cbd81e165a">real</a> gausskronrod_gweights_7[7] = {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>            0.1294849661688697,</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>            0.27970539148927664,</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>            0.38183005050511892,</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>            0.4179591836734694,</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>            0.38183005050511892,</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>            0.27970539148927664,</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>            0.1294849661688697</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        };</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    }</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>}</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aconstants_8h_html"><div class="ttname"><a href="constants_8h.html">constants.h</a></div><div class="ttdoc">Mathematical constants and default algorithm parameters.</div></div>
 <div class="ttc" id="anamespacetheoretica_1_1tables_html"><div class="ttname"><a href="namespacetheoretica_1_1tables.html">theoretica::tables</a></div><div class="ttdoc">Tabulated values.</div></div>
 <div class="ttc" id="anamespacetheoretica_html"><div class="ttname"><a href="namespacetheoretica.html">theoretica</a></div><div class="ttdoc">Main namespace of the library which contains all functions and objects.</div><div class="ttdef"><b>Definition</b> algebra.h:27</div></div>

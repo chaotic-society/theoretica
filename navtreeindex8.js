@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"namespacetheoretica_1_1io.html#a12f1fa0d3ea9a39270a017cab5edba90":[2,0,1,9,47],
 "namespacetheoretica_1_1io.html#a16a3ccfe7add49bf6fd8f9db6789b6f1":[2,0,1,9,7],
 "namespacetheoretica_1_1io.html#a1c436d044a6355bd254bddeaeba9540d":[2,0,1,9,29],
 "namespacetheoretica_1_1io.html#a258ffad072d844af218c1b44ba6f5caa":[2,0,1,9,8],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "structtheoretica_1_1iter__result.html#a04d6f9e64caa01e7446ce02d3a6b2453":[3,0,0,16,2],
 "structtheoretica_1_1iter__result.html#a0bdd3c4b0309f8463365fe5834117e8c":[2,0,1,26,8],
 "structtheoretica_1_1iter__result.html#a0bdd3c4b0309f8463365fe5834117e8c":[3,0,0,16,8],
-"structtheoretica_1_1iter__result.html#a1e2c94b87abec91b3bd62311f9b22625":[2,0,1,26,13],
-"structtheoretica_1_1iter__result.html#a1e2c94b87abec91b3bd62311f9b22625":[3,0,0,16,13]
+"structtheoretica_1_1iter__result.html#a1e2c94b87abec91b3bd62311f9b22625":[2,0,1,26,13]
 };
