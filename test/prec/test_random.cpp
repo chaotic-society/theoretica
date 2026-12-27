@@ -345,11 +345,11 @@ int main(int argc, char const *argv[]) {
 			return std::exp(-x) * std::cos(x);
 		};
 
-		ctx.equals("integral_impsamp",
+		test_stoch("integral_impsamp", ctx,
 			integral_impsamp(
 				func2, stats::Exponential(1.0), g, 1E+06
 			),
-			0.5, 1E-2
+			0.5
 		);
 	}
 	

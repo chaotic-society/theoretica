@@ -271,7 +271,7 @@ namespace random {
 		typename Distribution,
 		typename PRNG
 	>
-	inline real integral_impsamp(
+	inline stoch_result<real> integral_impsamp(
 		RealFunction f, Distribution g,
 		PRNG& prng, size_t N = 1'000'000) {
 
@@ -279,11 +279,11 @@ namespace random {
 		for (unsigned int i = 0; i < N; ++i) {
 			const auto v = g.random(prng);
 			stats.insert(f(v) / g.pdf(v));
-		}		
+		}
 
 		return stoch_result<real>{
 			stats.mean(),
-			sqrt(stats.variance()),
+			sqrt(stats.variance() / stats.number()),
 			stats.number()
 		};
 	}
